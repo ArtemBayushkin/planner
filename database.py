@@ -15,10 +15,10 @@ class Model(DeclarativeBase):
 class TaskOrm(Model):
     __tablename__ = "tasks"
 
-
     id: Mapped[int] = mapped_column(primary_key=True)
     name : Mapped[int]
     description : Mapped[Optional[str]]
+
 
 async def create_tables():
     async with engine.begin() as conn:
