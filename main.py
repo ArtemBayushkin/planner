@@ -1,11 +1,10 @@
-from typing import Annotated
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI
 import uvicorn
 
 from contextlib import asynccontextmanager
 
 from database import delete_tables, create_tables
-from schemas import STaskAdd
+from router import router as task_router
 
 
 @asynccontextmanager
@@ -18,33 +17,8 @@ async def lifespan(app: FastAPI):
     print("Выключение")
 
 
-
 app = FastAPI(lifespan=lifespan)
-
-
-
-
-tasks = []
-
-
-@app.post("/tasks")
-async def add_task(
-        task: Annotated[STaskAdd, Depends()],
-):
-    tasks.append(task)
-    print(task)
-    return {"ok": True}
-
-#@app.get("/tasks")
-#def get_tasks():
-#    tasks = STask(name="Hello Polina")
-#    return {"data": tasks}
-
-
-@app.get("/home")
-def get_home():
-    return {"message": "Hello Polina"}
-
+app.include_router(task_router)
 
 if __name__ == '__main__':
     uvicorn.run("main:app", reload=True)

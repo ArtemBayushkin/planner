@@ -1,7 +1,7 @@
 from sqlalchemy import select
 
 from database import new_session, TaskOrm
-from schemas import STaskAdd
+from schemas import STaskAdd, STask
 
 
 class TaskRepository():
@@ -18,9 +18,10 @@ class TaskRepository():
 
 
     @classmethod
-    async def find_all(cls):
+    async def find_all(cls) -> list[STask]:
         async with new_session() as session:
             query = select(TaskOrm)
             result = await session.execute(query)
-            tasks_models = result.scalar().all()
-            return tasks_models
+            tasks_models = result.scalars().all()
+            task_schemas = [STask.model_validate(task_model) for task_model in tasks_models]
+            return task_schemas
