@@ -23,7 +23,7 @@ docker run -p 8000:8000 planner
 ```
 pip install -r requirements.txt
 ```
-2. Настройте подключение к базе данных PostgreSQL в файле database.py
+2. Настройте подключение к базе данных в файле database.py
 3. Запустите сервер:
 ```
 uvicorn main:app --reload
@@ -49,8 +49,6 @@ planner/
 ```
 # 🛠️ Используемые технологии
 **FastAPI** — современный веб-фреймворк
-
-**PostgreSQL** — реляционная база данных
 
 **SQLAlchemy** — ORM для работы с БД
 
