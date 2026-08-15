@@ -1,11 +1,11 @@
-from typing import Optional, Annotated
+from typing import Annotated
 from fastapi import FastAPI, Depends
 import uvicorn
-from pydantic import BaseModel
 
 from contextlib import asynccontextmanager
 
 from database import delete_tables, create_tables
+from schemas import STaskAdd
 
 
 @asynccontextmanager
@@ -23,9 +23,6 @@ app = FastAPI(lifespan=lifespan)
 
 
 
-class STaskAdd(BaseModel):
-    name: str
-    description: Optional[str] = None
 
 tasks = []
 
